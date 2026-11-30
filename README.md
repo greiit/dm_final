@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Prediction of 30-day Hospital Readmission for Diabetic Patients
 
 **Course:** Data Mining, Final Project
@@ -7,44 +6,77 @@
 
 ## Problem
 Predict whether a diabetic patient will be readmitted to the hospital within 30 days of discharge
-(`readmitted == "<30"` vs. everything else). Early readmissions are costly and often preventable,
-so identifying high-risk patients helps hospitals target follow-up care.
+(`readmitted == "<30"` → `target = 1`, everything else → `0`). Early readmissions are costly and often
+preventable, so identifying high-risk patients at discharge helps hospitals target follow-up care.
+
+Research questions:
+1. Can routine encounter data predict 30-day readmission clearly better than a majority-class baseline?
+2. Which factors are most associated with early readmission (prior visits, discharge destination, diagnoses, diabetes management)?
+3. Does handling class imbalance improve recall of readmitted patients at acceptable precision?
+4. Do complex models (tree ensembles, boosting) beat an interpretable linear model?
 
 ## Dataset
-Diabetes 130-US Hospitals for Years 1999-2008 (UCI Machine Learning Repository, id 296).
+Diabetes 130-US Hospitals for Years 1999–2008 (UCI Machine Learning Repository, id 296), licence CC BY 4.0.
 Link: https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008
-(Verify record/feature counts and license on the page and record them in the report.)
+
+- 101,766 encounters, 71,518 patients, 50 columns (47 features + 2 IDs + target)
+- Target: 11.2% `<30`, 34.9% `>30`, 53.9% `NO` → binary target with 11.4% positives after cleaning
+- Main issues: `weight` 97% missing, `medical_specialty` 49%, `payer_code` 40%; ~700 ICD-9 codes per diagnosis column; repeated patients
 
 ## Setup
 ```bash
 git clone https://github.com/greiit/dm_final
-cd diabetes-readmission
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+cd dm_final
+python -m venv .venv                
+source .venv/bin/activate          
 pip install -r requirements.txt
-python scripts/download_data.py  # saves the raw data to data/raw/
+python scripts/download_data.py      
 ```
 
 ## File structure
 ```
 README.md
 requirements.txt
-TASKS.md                  # who does what
-data/                     # raw data is NOT committed (see data/README.md)
+TASKS.md                      # who does what
+data/                         # raw and processed data are NOT committed (see data/README.md)
+  raw/diabetic_data.csv       # created by scripts/download_data.py
+  processed/clean.csv         # created by notebook 01
+  processed/features.csv      # created by notebook 02
 scripts/download_data.py
-src/                      # shared code: config, preprocessing, features, models
-notebooks/                # 01_preprocessing, 02_eda_features, 03_modeling
-reports/                  # report, slides, TEAM_CONTRIBUTIONS.md
+src/
+  config.py                   # paths, RANDOM_STATE = 42, target / group column names
+  preprocessing.py            # (A) load_data, preprocess, build_preprocessor, reports
+  features.py                 # (B) feature engineering, selection, PCA
+  models.py                   # (C) split_by_patient, models, evaluation
+notebooks/
+  01_preprocessing.ipynb      # (A) problem, data, preprocessing, baseline / LR / KNN
+  02_eda_features.ipynb       # (B) EDA, statistical tests, features, DT / RF
+  03_modeling.ipynb           # (C) boosting / SVM, final comparison, test set
+reports/
+  figures/                    # all plots used in the report and slides
+  results_A.csv               # CV results of baseline, LR, KNN
+  report_sections/            # report parts, merged by C
+  TEAM_CONTRIBUTIONS.md
 ```
 
 ## Run order
+Run from the project root with the virtual environment active.
+
 1. `python scripts/download_data.py`
-2. `notebooks/01_preprocessing.ipynb` -> writes `data/processed/clean.csv`
-3. `notebooks/02_eda_features.ipynb` -> writes `data/processed/features.csv`
-4. `notebooks/03_modeling.ipynb` -> trains, tunes and evaluates models
+2. `notebooks/01_preprocessing.ipynb` → writes `data/processed/clean.csv` and `reports/results_A.csv` (~4 min, KNN tuning is the slow part)
+3. `notebooks/02_eda_features.ipynb` → writes `data/processed/features.csv`
+4. `notebooks/03_modeling.ipynb` → trains, tunes and evaluates models; uses the test set once
+
+Open the notebooks with `jupyter notebook` (Windows: `py -m jupyter notebook`) and use *Run All*.
+Each notebook can be run on its own as long as the files from the previous step exist.
+
+## Methodology notes
+- **No leakage:** `preprocess()` contains only fixed, rule-based cleaning. Everything learned from data
+  (scaling, one-hot categories) lives in `build_preprocessor()` and is fitted inside each model `Pipeline`
+  on training folds only.
+- **Grouped splits:** 23.5% of patients have several encounters, so train/test and CV folds are split by
+  `patient_nbr` (`split_by_patient()`, `StratifiedGroupKFold`).
+- **Test set** (20% of patients) is used only once, for the final model in notebook 03.
 
 ## Reproducibility
 All random seeds come from `src/config.py` (`RANDOM_STATE = 42`).
-=======
-# dm_final
->>>>>>> efa78931b1000d6f2a6b8d2e2756cfeecc82fccf
