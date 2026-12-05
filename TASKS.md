@@ -11,11 +11,11 @@ Fill in names. Everyone must be able to explain their part at the defense.
 - Files: `src/preprocessing.py`, `notebooks/01_preprocessing.ipynb`
 
 ## Member B: EDA and features
-- [ ] Summary stats, distributions, correlations, >= 5 visualizations, >= 5 conclusions
-- [ ] Statistical test (ANOVA / chi-square)
-- [ ] >= 2 engineered features, feature selection, PCA
-- [ ] Models: Decision Tree, Random Forest + hyperparameter tuning
-- [ ] Report sections "EDA" and "Feature engineering"
+- [x] Summary stats, distributions, correlations, >= 5 visualizations, >= 5 conclusions
+- [x] Statistical test (ANOVA / chi-square)
+- [x] >= 2 engineered features, feature selection, PCA
+- [x] Models: Decision Tree, Random Forest + hyperparameter tuning
+- [x] Report sections "EDA" and "Feature engineering"
 - Files: `src/features.py`, `notebooks/02_eda_features.ipynb`
 
 ## Member C: evaluation and integration
