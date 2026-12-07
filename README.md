@@ -4,6 +4,14 @@
 **Team:** Kumar Aray, Zhumabek Askerbekuly, Izimbetova Aigerim
 **Project type:** Classification
 
+## Final Deliverables
+- [Final Presentation](reports/presentation_final.pptx)
+- [Final Project Report](reports/report_final.docx)
+- [Team Contributions](reports/TEAM_CONTRIBUTIONS.md)
+- [Jupyter Notebooks](notebooks/)
+- [Results and Figures](reports/)
+- [Dataset](https://archive.ics.uci.edu/dataset/296/diabetes+130-us+hospitals+for+years+1999-2008)
+  
 ## Problem
 Predict whether a diabetic patient will be readmitted to the hospital within 30 days of discharge
 (`readmitted == "<30"` → `target = 1`, everything else → `0`). Early readmissions are costly and often
@@ -53,10 +61,15 @@ notebooks/
   02_eda_features.ipynb       # (B) EDA, statistical tests, features, DT / RF
   03_modeling.ipynb           # (C) boosting / SVM, final comparison, test set
 reports/
-  figures/                    # all plots used in the report and slides
-  results_A.csv               # CV results of baseline, LR, KNN
-  report_sections/            # report parts, merged by C
-  TEAM_CONTRIBUTIONS.md
+  figures/                    # project visualisations
+  report_sections/            # individual report sections
+  TEAM_CONTRIBUTIONS.md        # team contribution statement
+  presentation_final.pptx     # final presentation
+  report_final.docx           # final project report
+  results_A.csv               # baseline, LR, KNN results
+  results_B.csv               # Decision Tree and Random Forest results
+  results_C.csv               # advanced modelling results
+  test_results.csv            # final hold-out test results
 ```
 
 ## Run order
