@@ -1,0 +1,4 @@
+model,ROC_AUC,PR_AUC,threshold,precision,recall,F1,TP,FP,TN,FN,top10_rate,top10_lift,top20_capture
+Logistic Regression (C=0.01),0.6709,0.2113,0.5215,0.1934,0.5263,0.2828,1181,4926,12603,1063,0.2529,2.23,0.3877
+XGBoost (F1-optimal threshold),0.6784,0.2371,0.5338,0.206,0.5009,0.2919,1124,4332,13197,1120,0.2767,2.44,0.4073
+XGBoost (F2-screening threshold),0.6784,0.2371,0.4278,0.1525,0.7687,0.2546,1725,9583,7946,519,0.2767,2.44,0.4073
